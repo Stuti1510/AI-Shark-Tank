@@ -276,3 +276,16 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
   .site main > .profile { padding: 84px 0 0; } .site .profile > * { padding-left: 20px; padding-right: 20px; }
   .site main > .cast-stage, .site main > .turns, .site main > .check, .site main > .log { padding-top: 100px; }
 }
+/* Short laptop screens: keep the investors on the first screen, and names clear of the headline. */
+@media (min-width: 761px) {
+  .hero h1 { font-size: min(7.6vw, 13.5vh, 112px); } .hero-copy > p:first-of-type { margin: min(22px, 2vh) 0 min(24px, 2.4vh); }
+}
+@media (min-width: 761px) and (max-height: 760px) {
+  .hero { padding-top: 78px; } .hero .tries { margin-top: 14px; } .hero-copy > p:first-of-type { font-size: 19px; }
+  .lineup { min-height: 205px; } .peek { width: min(19%, 34vh); } .wave { height: 48px; } .wave.front { height: 54px; } .wave.back { bottom: 46px; } .lineup::before { height: 48px; }
+  .bite { top: -215px; font-size: 19px; }
+  .ready h1 { font-size: 34px; } .ready { padding-bottom: 18px; } .ready p { margin: 8px auto 14px; font-size: 18px; }
+  .shaft > span { font-size: 14px; }
+  .caption { min-height: 84px; padding: 9px 20px 11px; } .caption p { font-size: 21px; } .dock { padding-bottom: 12px; }
+  .site main > .cast-stage { padding-top: 90px; } .pokeable { width: min(80%, 46vh); } .portrait::before { width: min(100%, 54vh); } .picker { margin-top: 14px; }
+}

@@ -2,6 +2,8 @@
 
 Pitch a startup out loud to five AI investors. They interrupt, check your maths while you are still talking, then make offers or swim off.
 
+**Live:** https://chum-upq2.onrender.com (free hosting, so the first visit can take a minute to wake up)
+
 ![The tank during questions](docs/tank.png)
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Stuti1510/chum)

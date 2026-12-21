@@ -16,13 +16,13 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
     <div className={`site at-${route.page}`}>
       <div className={`descent ${depth > 0.6 ? 'low' : ''}`} style={{ '--at': at } as CSSProperties} aria-hidden="true"><i /><Cage /></div>
       <header className="menu">
-        <Link to="" className="wordmark">Chum</Link>
+        <Link to="" className="wordmark">AI Shark Tank</Link>
         <button className="menu-open" aria-expanded={open} aria-controls="pages" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         <nav id="pages" className={open ? 'open' : ''} aria-label="Pages">{PAGES.map(([to, name]) => <Link key={to} to={to} current={on === to}>{name}</Link>)}</nav>
         <Link to="pitch" className="go">Start pitching</Link>
       </header>
       <main>{children}</main>
-      <footer className="foot"><span>Built by Stuti</span>{PAGES.map(([to, name]) => <Link key={to} to={to}>{name}</Link>)}<a href={REPO} target="_blank" rel="noreferrer">Code on GitHub</a><span>Five invented investors. No real money.</span></footer>
+      <footer className="foot"><span>Built by Stuti</span>{PAGES.map(([to, name]) => <Link key={to} to={to}>{name}</Link>)}<a href={REPO} target="_blank" rel="noreferrer">Code on GitHub</a><span>Five invented investors, no real money. A student project, not connected with the TV show.</span></footer>
     </div>
   );
 }

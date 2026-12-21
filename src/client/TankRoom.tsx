@@ -34,7 +34,7 @@ export function TankRoom({ onLeave }: { onLeave: () => void }) {
     <main className={`tank phase-${state.phase}`} style={{ '--depth': depth } as CSSProperties}>
       <Water depth={depth} talkX={speaker && speakerEl.current ? centre(speakerEl.current) : undefined} />
       <header className="tank-top">
-        <button className="wordmark" onClick={() => { tank.quit(); onLeave(); }}>Chum</button>
+        <button className="wordmark" onClick={() => { tank.quit(); onLeave(); }}>AI Shark Tank</button>
         {live && <Stage state={state} />}
         <span className="grow" />
         {live && <button className="plain" aria-pressed={state.muted} onClick={() => tank.mute(!state.muted)}>{state.muted ? 'Unmute' : 'Mute'}<span className="mute-what"> investors</span></button>}

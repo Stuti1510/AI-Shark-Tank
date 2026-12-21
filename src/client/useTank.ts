@@ -144,7 +144,7 @@ export function useTank() {
       } else if (canListen()) {
         ears.current = await browserEars((t, f) => hearFounder(t, f), (why) => { ears.current = undefined; patch({ mic: false, notice: why }); });
       } else {
-        return patch({ mic: false, notice: 'This browser cannot listen. Open Chum in Chrome or Edge to pitch out loud, or type here.' });
+        return patch({ mic: false, notice: 'This browser cannot listen. Open AI Shark Tank in Chrome or Edge to pitch out loud, or type here.' });
       }
       patch({ mic: true, notice: undefined });
     } catch {

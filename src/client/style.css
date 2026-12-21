@@ -1,4 +1,4 @@
-/* Chum. One idea: the further down you go, the worse it is going. */
+/* AI Shark Tank. One idea: the further down you go, the worse it is going. */
 :root {
   --sky: #d5f3ea; --surf: #58c9bf; --lagoon: #17888f; --deep: #0a4a63; --abyss: #06263c;
   --ink: #0b2338; --foam: #f4fcf8; --coral: #ff6247; --buoy: #ffc62b;
@@ -289,3 +289,8 @@ input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 
   .caption { min-height: 84px; padding: 9px 20px 11px; } .caption p { font-size: 21px; } .dock { padding-bottom: 12px; }
   .site main > .cast-stage { padding-top: 90px; } .pokeable { width: min(80%, 46vh); } .portrait::before { width: min(100%, 54vh); } .picker { margin-top: 14px; }
 }
+
+.wordmark { white-space: nowrap; }
+@media (max-width: 1180px) { .menu { gap: 20px; } .menu nav { gap: 18px; } .wordmark { font-size: 23px; } }
+@media (max-width: 1000px) and (min-width: 761px) { .menu nav { font-size: 16px; gap: 14px; } .wordmark { font-size: 19px; } }
+@media (max-width: 760px) { .wordmark { font-size: 19px; } .menu .go { padding: 8px 14px; font-size: 16px; min-height: 44px; } .tank-top .wordmark { font-size: 15px; } .tank-top { gap: 11px; } .stage { font-size: 16px; gap: 7px; } }

@@ -16,9 +16,9 @@ import { Shell } from './Shell';
 import { TankRoom } from './TankRoom';
 
 const title = (r: Route) => ({
-  home: 'Chum: pitch five AI investors out loud', investors: 'The investors', investor: r.page === 'investor' ? SHARKS[r.id].name : '', check: 'Check your numbers',
+  home: 'AI Shark Tank: pitch five AI investors out loud', investors: 'The investors', investor: r.page === 'investor' ? SHARKS[r.id].name : '', check: 'Check your numbers',
   how: 'How it works', log: 'Your pitches', pitch: 'In the tank', result: 'A pitch result', lost: 'Page not found',
-})[r.page] + (r.page === 'home' ? '' : ' | Chum');
+})[r.page] + (r.page === 'home' ? '' : ' | AI Shark Tank');
 
 function App() {
   const { route, wave } = useRoute();

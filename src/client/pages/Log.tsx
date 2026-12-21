@@ -48,7 +48,7 @@ export function Shared({ id }: { id: string }) {
   useEffect(() => { fetch(api(`api/pitches/${id}`)).then((r) => (r.ok ? r.json() : null)).then(set, () => set(null)); }, [id]);
   return (
     <main className="tank phase-done"><Water depth={s?.deal ? 0 : 0.8} />
-      <header className="tank-top"><Link to="" className="wordmark">Chum</Link></header>
+      <header className="tank-top"><Link to="" className="wordmark">AI Shark Tank</Link></header>
       {s ? <Result summary={s} shared onAgain={() => go('pitch')} /> : <section className="ready"><h1>{s === null ? 'This result is gone.' : 'Finding that pitch.'}</h1>{s === null && <><p>Links stop working after a while. You can still make your own.</p><Link to="pitch" className="go">Start pitching</Link></>}</section>}
     </main>
   );

@@ -1,4 +1,4 @@
-# Chum
+# AI Shark Tank
 
 Pitch a startup out loud to five AI investors. They interrupt, check your maths while you are still talking, then make offers or swim off.
 
@@ -90,6 +90,7 @@ browser                                    server
 
 ## Limits worth knowing
 
+- This is a student project with invented characters. It is not connected with the Shark Tank television show.
 - Language support is English only.
 - On Render's free plan the server sleeps when idle, takes about a minute to wake, and loses shared result links when it restarts. A persistent disk and `DB_PATH` fix the last part.
-- Chum does not store recordings, though speech recognition sends audio to your browser maker or to Deepgram. A finished result is saved without its transcript so that its link works.
+- AI Shark Tank does not store recordings, though speech recognition sends audio to your browser maker or to Deepgram. A finished result is saved without its transcript so that its link works.

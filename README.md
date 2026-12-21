@@ -6,7 +6,7 @@ Pitch a startup out loud to five AI investors. They interrupt, check your maths 
 
 ![The tank during questions](docs/tank.png)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Stuti1510/chum)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Stuti1510/AI-Shark-Tank)
 
 ## Run it
 

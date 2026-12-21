@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { DEPTH, Link, type Route } from './router';
 import { Cage } from './Water';
 
-export const REPO = 'https://github.com/Stuti1510/chum';
+export const REPO = 'https://github.com/Stuti1510/AI-Shark-Tank';
 const PAGES = [['investors', 'Investors'], ['check', 'Check your numbers'], ['how', 'How it works'], ['log', 'Your pitches']] as const;
 
 /** Everything the pages share: the menu, the cage that marks how deep you are, and the footer. */

@@ -95,6 +95,12 @@ const SPOKEN: Partial<Record<SharkId, string>> = {
   baz: 'My face goes on the packaging', octavia: 'I join a call every Monday', silas: '8% of every sale, until I am paid back three times',
 };
 
+/** A few lines in character, so a language model can hear how someone talks. */
+export function voiceSamples(id: SharkId): string[] {
+  const l = L[id];
+  return [Object.values(l.ask)[0]![0]!, Object.values(l.ask)[1]![0]!, l.dodge[0]!, l.nudge[0]!, l.react[0]!, l.good[1]!.replace('{fact} ', '')];
+}
+
 export function scriptedLine(r: BrainRequest): string {
   const lines = L[r.shark];
   const { intent } = r;

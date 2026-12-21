@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: chum
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: LLM_API_KEY
+        sync: false
+      - key: DEEPGRAM_API_KEY
+        sync: false

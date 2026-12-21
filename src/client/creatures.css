@@ -1,0 +1,17 @@
+.creature { display: block; width: 100%; height: auto; overflow: visible; --jaw: 0; --mad: 0; --glad: 0; --eager: 0; --sway: 0; --flap: 0; --lx: 0; --ly: 0; }
+.creature :is(.float, .lid, .jaw-drop, .browL, .browR, .finL, .finR, .smile, .puff, .lure, .nod) { transform-box: fill-box; }
+.creature .float { transform: translateY(calc(var(--sway) * 6px)) rotate(calc(var(--sway) * 1.6deg)); transform-origin: 50% 60%; }
+.creature .look { transform: translate(calc(var(--lx) * var(--r)), calc(var(--ly) * var(--r))); }
+.creature .lid { transform: translateY(calc(var(--h) * (var(--mad) * .32 - var(--eager) * .1))); animation: blink 5.6s infinite; }
+@keyframes blink { 0%, 94%, 100% { translate: 0 0; } 96.5%, 97.5% { translate: 0 var(--h); } }
+.creature .jaw-drop { transform: translateY(calc(var(--jaw) * var(--open))); }
+.creature .browL { transform-origin: 100% 50%; transform: translateY(calc(var(--glad) * -8px + var(--mad) * 5px)) rotate(calc(var(--mad) * 26deg - var(--glad) * 8deg)); }
+.creature .browR { transform-origin: 0 50%; transform: translateY(calc(var(--glad) * -8px + var(--mad) * 5px)) rotate(calc(var(--mad) * -26deg + var(--glad) * 8deg)); }
+.creature .finL { transform-origin: 100% 20%; transform: rotate(calc(var(--flap) * 8deg)); }
+.creature .finR { transform-origin: 0 20%; transform: rotate(calc(var(--flap) * -8deg)); }
+.creature .smile { transform-origin: 50% 0; transform: scaleY(calc(.5 + var(--glad) * 2.2 - var(--mad) * 2.4)); }
+.creature .puff { transform-origin: 50% 52%; transform: scale(calc(.84 + var(--mad) * .34 + var(--eager) * .1)); }
+.creature .lure { transform-origin: 18% 100%; transform: rotate(calc(var(--sway) * 5deg + var(--eager) * 8deg)); }
+.creature .glow { opacity: calc(.35 + var(--glad) * .65 + var(--eager) * .4); }
+.creature .nod { transform-origin: 50% 90%; transform: translateY(calc(var(--jaw) * 4px)) rotate(calc(var(--sway) * -2deg)); }
+@media (prefers-reduced-motion: reduce) { .creature .lid { animation: none; } }

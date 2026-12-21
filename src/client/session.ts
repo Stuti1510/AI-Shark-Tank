@@ -1,5 +1,6 @@
 import { Room } from '../engine/room';
 import { ScriptedBrain } from '../engine/script';
+import { api } from './router';
 import type { RoomEvent, RoomInput } from '../engine/types';
 
 export type ServerEvent = RoomEvent | { t: 'hello'; studioVoice: boolean; rate: number } | { t: 'micFailed' } | { t: 'youSaid'; text: string; final: boolean } | { t: 'lost' };
@@ -16,7 +17,7 @@ export interface Config { live: boolean; model: string | null; studioVoice: bool
 export async function findServer(): Promise<Config | null> {
   if (!/^https?:$/.test(location.protocol)) return null;
   try {
-    const r = await fetch(new URL('api/config', document.baseURI), { signal: AbortSignal.timeout(2500) });
+    const r = await fetch(api('api/config'), { signal: AbortSignal.timeout(2500) });
     const c = r.ok ? ((await r.json()) as Config) : null;
     return c?.live ? c : null;
   } catch { return null; }
@@ -27,7 +28,7 @@ export function openSession(config: Config | null, on: (e: ServerEvent) => void,
 }
 
 function remote(on: (e: ServerEvent) => void, onAudio: (frame: ArrayBuffer) => void): Session {
-  const url = new URL('live', document.baseURI);
+  const url = api('live');
   url.protocol = url.protocol.replace('http', 'ws');
   const ws = new WebSocket(url);
   ws.binaryType = 'arraybuffer';

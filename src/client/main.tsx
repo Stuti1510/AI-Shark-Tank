@@ -1,38 +1,44 @@
 import '@fontsource/dela-gothic-one/latin-400.css';
 import '@fontsource/dela-gothic-one/latin-ext-400.css';
 import '@fontsource-variable/familjen-grotesk/wght.css';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { Summary } from '../engine/types';
+import { SHARKS } from '../engine/sharks';
 import './creatures.css';
 import './style.css';
-import { Landing } from './Landing';
-import { Result, TankRoom } from './TankRoom';
-import { Water } from './Water';
+import { Check } from './pages/Check';
+import { Home } from './pages/Home';
+import { How } from './pages/How';
+import { Investor, Investors } from './pages/Investors';
+import { Log, Shared } from './pages/Log';
+import { go, Link, useRoute, type Route } from './router';
+import { Shell } from './Shell';
+import { TankRoom } from './TankRoom';
 
-const useHash = () => {
-  const [h, set] = useState(location.hash);
-  useEffect(() => { const f = () => set(location.hash); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
-  return h;
-};
+const title = (r: Route) => ({
+  home: 'Chum: pitch five AI investors out loud', investors: 'The investors', investor: r.page === 'investor' ? SHARKS[r.id].name : '', check: 'Check your numbers',
+  how: 'How it works', log: 'Your pitches', pitch: 'In the tank', result: 'A pitch result', lost: 'Page not found',
+})[r.page] + (r.page === 'home' ? '' : ' | Chum');
 
 function App() {
-  const hash = useHash();
-  const inTank = hash === '#pitch';
-  useEffect(() => { if (inTank) scrollTo(0, 0); }, [inTank]);
-  if (inTank) return <TankRoom onLeave={() => { location.hash = ''; }} />;
-  if (hash.startsWith('#r-')) return <Shared id={hash.slice(3)} />;
-  return <Landing onStart={() => { location.hash = 'pitch'; }} />;
+  const { route, wave } = useRoute();
+  useEffect(() => { document.title = title(route); }, [route]);
+  return <>{page(route)}{wave && <div className={`wipe ${wave}`} aria-hidden="true" />}</>;
 }
 
-function Shared({ id }: { id: string }) {
-  const [s, set] = useState<Summary | null>();
-  useEffect(() => { fetch(new URL(`api/pitches/${id}`, document.baseURI)).then((r) => (r.ok ? r.json() : null)).then(set, () => set(null)); }, [id]);
-  const go = () => { location.hash = 'pitch'; };
+function page(r: Route) {
+  if (r.page === 'pitch') return <TankRoom onLeave={() => go('')} />;
+  if (r.page === 'result') return <Shared id={r.id} />;
   return (
-    <main className="tank phase-done"><Water depth={s?.deal ? 0 : 0.8} />
-      {s ? <Result summary={s} shared onAgain={go} /> : <section className="ready"><h1>{s === null ? 'This result is gone.' : 'Finding that pitch.'}</h1>{s === null && <><p>Links stop working after a while. You can still make your own.</p><button className="go" onClick={go}>Start pitching</button></>}</section>}
-    </main>
+    <Shell route={r}>
+      {r.page === 'home' && <Home />}
+      {r.page === 'investors' && <Investors />}
+      {r.page === 'investor' && <Investor key={r.id} id={r.id} />}
+      {r.page === 'check' && <Check />}
+      {r.page === 'how' && <How />}
+      {r.page === 'log' && <Log />}
+      {r.page === 'lost' && <section className="log"><h1>Nothing swims here.</h1><p className="lead">There is no page at this address.</p><Link to="" className="go">Back to the surface</Link></section>}
+    </Shell>
   );
 }
 

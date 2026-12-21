@@ -27,6 +27,18 @@ It works with no API keys: written lines, the browser's speech recognition and t
 
 Speech recognition without Deepgram needs Chrome, Edge or Safari. Every browser can type.
 
+## The pages
+
+| Address | What it is |
+| --- | --- |
+| `/` | Throw the investors one line and get bitten |
+| `/investors`, `/investors/margo` | Who they are, what they ask, how to win them over |
+| `/check` | Paste a pitch and see what they will write down and attack |
+| `/how` | The turn-taking engine running live, which you can interrupt |
+| `/pitch` | The tank |
+| `/log` | Your past pitches, kept in your browser |
+| `/r/:id` | A result shared by link |
+
 ## The hard parts
 
 ### Six people, one microphone
@@ -72,7 +84,7 @@ browser                                    server
 | --- | --- |
 | `src/engine` | Turn-taking, number checks, offers, the written lines |
 | `src/server` | WebSocket host, model and voice streaming, shared results in SQLite |
-| `src/client` | Landing page, the tank, five SVG investors |
+| `src/client` | The pages, the tank, five SVG investors |
 
 ## Limits worth knowing
 

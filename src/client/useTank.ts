@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { SHARKS, SHARK_IDS } from '../engine/sharks';
 import { isEcho } from '../engine/speech';
 import type { IntentKind, LedgerRow, Phase, RoomEvent, SharkId, SharkState, Summary, Finding } from '../engine/types';
+import { addToLog } from './log';
 import { findServer, openSession, type Config, type ServerEvent, type Session } from './session';
 import { browserEars, canListen, canStream, streamedEars, type Listener } from './voice/ears';
 import { BrowserMouth, StudioMouth, type Mouth } from './voice/mouth';
@@ -115,6 +116,7 @@ export function useTank() {
       case 'speculation': return e.outcome === 'used' ? patch({ headStart: e.savedMs }) : undefined;
       case 'done':
         ears.current?.stop(); ears.current = undefined;
+        addToLog(e.summary);
         return patch({ phase: 'done', summary: e.summary, mic: false });
       case 'micFailed':
         ears.current?.stop(); ears.current = undefined;

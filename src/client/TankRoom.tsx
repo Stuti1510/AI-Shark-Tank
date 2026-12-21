@@ -3,6 +3,7 @@ import { money } from '../engine/numbers';
 import { SHARKS, SHARK_IDS } from '../engine/sharks';
 import type { Offer, SharkId, Summary } from '../engine/types';
 import { Creature } from './Creature';
+import { href, Link } from './router';
 import { useTank, type Tank, type TankState } from './useTank';
 import { canListen } from './voice/ears';
 import { Cage, Water } from './Water';
@@ -12,6 +13,9 @@ export const SAMPLES = [
   { name: 'Tiffin subscriptions', text: 'We deliver home-cooked tiffins to offices in Pune. We charge ₹3,000 a month and we have 400 customers. Our revenue is ₹3 crore a year. There is no competition. We are asking for ₹50 lakh for 5% of the company.' },
   { name: 'Glow bottle', text: 'We make a water bottle that glows when you forget to drink. We sell it for $20 and it costs us $12 to make. Our gross margin is 70%. If we get just 1% of the market we are huge. We are raising $500k for 5%.' },
 ];
+
+/** A pitch written on the checking page, waiting to be used in the tank. */
+export const draft = { text: '' };
 
 const first = (id: SharkId) => SHARKS[id].name.split(' ')[0]!;
 
@@ -157,7 +161,7 @@ function Slate({ state }: { state: TankState }) {
 
 function Dock({ tank }: { tank: Tank }) {
   const { state } = tank;
-  const [text, setText] = useState('');
+  const [text, setText] = useState(() => { const t = draft.text; draft.text = ''; return t; });
   const box = useRef<HTMLTextAreaElement>(null);
   const pitching = state.phase === 'pitch';
   const submit = () => { if (!text.trim()) return; tank.type(text, true); setText(''); if (pitching) tank.send({ t: 'finishPitch' }); box.current?.focus(); };
@@ -220,7 +224,7 @@ export function Result({ summary: s, onAgain, shared }: { summary: Summary; onAg
   const [copied, setCopied] = useState(false);
   const bad = s.findings.filter((f) => f.weight <= -0.6);
   const good = s.findings.filter((f) => f.weight >= 0.45);
-  const link = s.id ? `${location.origin}${location.pathname}#r-${s.id}` : undefined;
+  const link = s.id ? new URL(href(`r/${s.id}`), location.href).href : undefined;
   const title = s.deal ? `${SHARKS[s.deal.shark].name} is in.` : s.offers.length ? 'You swam away from the money.' : 'Nobody bit.';
   return (
     <section className="result">
@@ -237,6 +241,7 @@ export function Result({ summary: s, onAgain, shared }: { summary: Summary; onAg
         <div className="row">
           <button className="go" onClick={onAgain}>{shared ? 'Try your own pitch' : 'Pitch again'}</button>
           {link && !shared && <button className="second" onClick={() => void navigator.clipboard.writeText(link).then(() => setCopied(true)).catch(() => prompt('Copy this link', link))}>{copied ? 'Link copied' : 'Copy link to this result'}</button>}
+          {!shared && <Link to="log" className="plain">All your pitches</Link>}
         </div>
         {s.transcript.length > 0 && <details><summary>Read the whole conversation</summary><ol>{s.transcript.map((t, i) => <li key={i}><b>{t.who === 'founder' ? 'You' : first(t.who)}</b> {t.text}{t.cut && ' (cut off)'}</li>)}</ol></details>}
       </div>
